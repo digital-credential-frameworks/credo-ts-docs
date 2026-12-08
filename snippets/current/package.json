@@ -15,7 +15,7 @@
     "@credo-ts/core": "0.8.0-alpha-20261017123423",
     "@credo-ts/didcomm": "0.8.0-alpha-20261017123423",
     "@credo-ts/drizzle-storage": "0.8.0-alpha-20261017123423",
-    "@credo-ts/drpc": "0.8.0-alpha-20261017123423",
+    "@credo-ts/didcomm-drpc": "^0.8.0",
     "@credo-ts/hedera": "0.8.0-alpha-20261017123423",
     "@credo-ts/indy-vdr": "0.8.0-alpha-20261017123423",
     "@credo-ts/node": "0.8.0-alpha-20261017123423",

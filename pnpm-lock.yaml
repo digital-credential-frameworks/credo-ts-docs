@@ -423,12 +423,12 @@ importers:
       '@credo-ts/didcomm':
         specifier: 0.8.0-alpha-20261017123423
         version: 0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3)
+      '@credo-ts/didcomm-drpc':
+        specifier: ^0.8.0
+        version: 0.8.0(@credo-ts/core@0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3))(@credo-ts/didcomm@0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3))(@credo-ts/drizzle-storage@0.8.0-alpha-20261017123423(@hyperledger/anoncreds-shared@0.4.1)(drizzle-orm@0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1))(supports-color@8.1.1)(typescript@5.9.3))(drizzle-orm@0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1))
       '@credo-ts/drizzle-storage':
         specifier: 0.8.0-alpha-20261017123423
         version: 0.8.0-alpha-20261017123423(@hyperledger/anoncreds-shared@0.4.1)(drizzle-orm@0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1))(supports-color@8.1.1)(typescript@5.9.3)
-      '@credo-ts/drpc':
-        specifier: 0.8.0-alpha-20261017123423
-        version: 0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3)
       '@credo-ts/hedera':
         specifier: 0.8.0-alpha-20261017123423
         version: 0.8.0-alpha-20261017123423(525f5624d6e80f4092b3d2100c1001c1)
@@ -1549,6 +1549,19 @@ packages:
 
   '@credo-ts/core@0.8.0-alpha-20261017123423':
     resolution: {integrity: sha512-OkrshmHits0hWOs8cBeiV376Ft3gYFM9rK4MxMPyd1pibqAJmkJEAf7p3U/X1g/t6CdOzgpzti5Dr6hfuBp7vg==}
+
+  '@credo-ts/didcomm-drpc@0.8.0':
+    resolution: {integrity: sha512-Th13js5XoXRfW8C0GQ1EBxL+UdNRdfaCACvczvk64JPhmzOQi5KQJR2VMpYFi8rmPb36ivbpvuvtvCqYt7qSJw==}
+    peerDependencies:
+      '@credo-ts/core': ^0.7.4
+      '@credo-ts/didcomm': ^0.7.4
+      '@credo-ts/drizzle-storage': ^0.7.4
+      drizzle-orm: ^0.44.6 || ^0.45.0
+    peerDependenciesMeta:
+      '@credo-ts/drizzle-storage':
+        optional: true
+      drizzle-orm:
+        optional: true
 
   '@credo-ts/didcomm@0.7.2':
     resolution: {integrity: sha512-5l5587V/yevnOYHhtdEtQKV1vLRMG08SVlO0RaZgQafIt+3Gm/h8Mr7bRKPlUFv0pMkZM+WEmR9jVN90V6kX4Q==}
@@ -11680,6 +11693,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
       - typescript
+
+  '@credo-ts/didcomm-drpc@0.8.0(@credo-ts/core@0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3))(@credo-ts/didcomm@0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3))(@credo-ts/drizzle-storage@0.8.0-alpha-20261017123423(@hyperledger/anoncreds-shared@0.4.1)(drizzle-orm@0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1))(supports-color@8.1.1)(typescript@5.9.3))(drizzle-orm@0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1))':
+    dependencies:
+      '@credo-ts/core': 0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3)
+      '@credo-ts/didcomm': 0.8.0-alpha-20261017123423(supports-color@8.1.1)(typescript@5.9.3)
+      class-transformer: 0.5.1
+      class-validator: 0.14.4
+      zod: 4.6.7
+    optionalDependencies:
+      '@credo-ts/drizzle-storage': 0.8.0-alpha-20261017123423(@hyperledger/anoncreds-shared@0.4.1)(drizzle-orm@0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1))(supports-color@8.1.1)(typescript@5.9.3)
+      drizzle-orm: 0.45.4(@libsql/client@0.17.4)(@types/pg@8.23.1)(pg@8.23.1)
 
   '@credo-ts/didcomm@0.7.2(supports-color@8.1.1)(typescript@5.9.3)':
     dependencies:
