@@ -1,6 +1,6 @@
+import { didcommDrpcBundle } from '@credo-ts/didcomm-drpc/drizzle'
 import { actionMenuBundle } from '@credo-ts/drizzle-storage/action-menu'
 import { didcommBundle } from '@credo-ts/drizzle-storage/didcomm'
-import { drpcBundle } from '@credo-ts/drizzle-storage/drpc'
 import { questionAnswerBundle } from '@credo-ts/drizzle-storage/question-answer'
 import { exampleStorageWithAskarKeys } from './example-storage.js'
 
@@ -24,7 +24,7 @@ import {
   DidCommHttpOutboundTransport,
   DidCommModule,
 } from '@credo-ts/didcomm'
-import { DrpcModule } from '@credo-ts/drpc'
+import { DidCommDrpcModule } from '@credo-ts/didcomm-drpc'
 import { agentDependencies, DidCommHttpInboundTransport } from '@credo-ts/node'
 import {
   QuestionAnswerEventTypes,
@@ -49,7 +49,7 @@ function createAgent(port: number, storage: ExampleStorage) {
       // Each package adds its API under the key you choose: agent.modules.actionMenu, ...
       actionMenu: new ActionMenuModule(),
       questionAnswer: new QuestionAnswerModule(),
-      drpc: new DrpcModule(),
+      drpc: new DidCommDrpcModule(),
     },
   })
 }
@@ -70,7 +70,7 @@ function waitFor<Event extends BaseEvent>(
   })
 }
 
-const bundles = [didcommBundle, actionMenuBundle, questionAnswerBundle, drpcBundle]
+const bundles = [didcommBundle, actionMenuBundle, questionAnswerBundle, didcommDrpcBundle]
 const acme = createAgent(4040, await exampleStorageWithAskarKeys(bundles))
 const bob = createAgent(4041, await exampleStorageWithAskarKeys(bundles))
 await acme.initialize()

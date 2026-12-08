@@ -30,11 +30,11 @@ Every message, sent or received, is stored as a `DidCommBasicMessageRecord` with
 | --- | --- | --- |
 | `@credo-ts/question-answer` | [Question Answer 1.0](https://github.com/hyperledger/aries-rfcs/tree/main/features/0113-question-answer) | Asking a question with a fixed set of answers. |
 | `@credo-ts/action-menu` | [Action Menu 1.0](https://github.com/hyperledger/aries-rfcs/tree/main/features/0509-action-menu) | Offering a menu of actions that the other agent can choose from. |
-| `@credo-ts/drpc` | [DIDComm RPC 1.0](https://github.com/hyperledger/aries-rfcs/tree/main/features/0804-didcomm-rpc) | Sending JSON-RPC 2.0 requests and responses. |
+| `@credo-ts/didcomm-drpc` | [DIDComm RPC 1.0](https://github.com/hyperledger/aries-rfcs/tree/main/features/0804-didcomm-rpc) | Sending JSON-RPC 2.0 requests and responses. |
 
 Install the packages you need:
 
-<InstallTabs packages="@credo-ts/question-answer @credo-ts/action-menu @credo-ts/drpc" />
+<InstallTabs packages="@credo-ts/question-answer @credo-ts/action-menu @credo-ts/didcomm-drpc" />
 
 Register each one as an agent module next to the `DidCommModule`. Both agents in a conversation need the module. Its API is available under the key you register it with, for example `agent.modules.questionAnswer`.
 
@@ -82,3 +82,5 @@ The client sends a request and gets a function that waits for the response:
 ```
 
 `recvRequest()` only returns the next request that arrives after you call it, from any connection. Call it again for every request you want to handle. Both `recvRequest()` and the function returned by `sendRequest()` take an optional timeout in milliseconds and resolve to `undefined` when it expires.
+
+A request entry without an `id` is a JSON-RPC notification: process it, but don't include a response entry for it. When every entry is a notification, answer with an empty object (`{}`). The module validates requests and responses locally before sending, and automatically answers invalid request entries and empty batches with JSON-RPC `Invalid Request` errors. A request that isn't recognizable as JSON-RPC at all is answered with a problem report instead of a response; on the client, a problem report moves the record to the `abandoned` state and the function returned by `sendRequest()` rejects.
